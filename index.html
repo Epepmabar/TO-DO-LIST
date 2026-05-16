@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Applications Collection - RPL Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            animation: slideDown 0.6s ease;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .tech-stack {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack h4 {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: white;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #667eea;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: #667eea;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .stats-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stats-section h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .docs-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .docs-section h3 {
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 1.8rem;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .doc-card {
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .doc-card:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .doc-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .doc-card p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Web Applications Collection</h1>
+            <p>Dua aplikasi web modern dan responsif untuk manajemen tugas dan keuangan</p>
+        </header>
+
+        <!-- Projects -->
+        <div class="projects-grid">
+            <!-- To-Do List Card -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h2>📝 To-Do List</h2>
+                    <p>Task Management Modern</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-stack">
+                        <h4>🛠️ Tech Stack</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Vanilla JS</span>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #667eea; margin: 15px 0;">✨ Fitur Utama</h4>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i>CRUD Operations</li>
+                        <li><i class="fas fa-search"></i>Advanced Search & Filter</li>
+                        <li><i class="fas fa-moon"></i>Dark Mode</li>
+                        <li><i class="fas fa-mobile-alt"></i>Fully Responsive</li>
+                        <li><i class="fas fa-mouse"></i>Drag & Drop</li>
+                        <li><i class="fas fa-tag"></i>Categories & Priority</li>
+                        <li><i class="fas fa-chart-pie"></i>Statistics Panel</li>
+                        <li><i class="fas fa-database"></i>localStorage Persistence</li>
+                    </ul>
+
+                    <div class="action-buttons">
+                        <a href="todo-list/index.html" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Buka App
+                        </a>
+                        <a href="todo-list/README.md" class="btn btn-secondary">
+                            <i class="fas fa-book"></i> Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense Tracker Card -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h2>💰 Expense Tracker</h2>
+                    <p>Financial Management Modern</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-stack">
+                        <h4>🛠️ Tech Stack</h4>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React 18</span>
+                            <span class="tech-tag">Vite 5</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">Chart.js</span>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #667eea; margin: 15px 0;">✨ Fitur Utama</h4>
+                    <ul class="features-list">
+                        <li><i class="fas fa-money-bill"></i>Income & Expense Tracking</li>
+                        <li><i class="fas fa-chart-line"></i>Visual Charts & Analytics</li>
+                        <li><i class="fas fa-moon"></i>Dark Mode</li>
+                        <li><i class="fas fa-mobile-alt"></i>Fully Responsive</li>
+                        <li><i class="fas fa-tag"></i>Category Breakdown</li>
+                        <li><i class="fas fa-file-export"></i>Export (PDF & Excel)</li>
+                        <li><i class="fas fa-dashboard"></i>Dashboard Overview</li>
+                        <li><i class="fas fa-database"></i>localStorage Persistence</li>
+                    </ul>
+
+                    <div class="action-buttons">
+                        <button onclick="alert('⚠️ Butuh Node.js!\n\n1. Download dari https://nodejs.org/\n2. Install dengan default settings\n3. Jalankan: npm install && npm run dev')" class="btn btn-primary">
+                            <i class="fas fa-play"></i> Setup
+                        </button>
+                        <a href="expense-tracker/README.md" class="btn btn-secondary">
+                            <i class="fas fa-book"></i> Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <h3>📊 Project Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Complete Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Features Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Lines of Code</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Responsive Design</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation -->
+        <div class="docs-section">
+            <h3>📚 Documentation</h3>
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <h4><i class="fas fa-file-alt"></i> README</h4>
+                    <p>Overview lengkap dari kedua project, fitur, dan quick start guide.</p>
+                </div>
+                <div class="doc-card">
+                    <h4><i class="fas fa-tools"></i> Installation Guide</h4>
+                    <p>Panduan step-by-step untuk setup kedua aplikasi dan troubleshooting.</p>
+                </div>
+                <div class="doc-card">
+                    <h4><i class="fas fa-list"></i> Projects Overview</h4>
+                    <p>Quick reference guide dan perbandingan fitur antar project.</p>
+                </div>
+                <div class="doc-card">
+                    <h4><i class="fas fa-chart-bar"></i> Summary</h4>
+                    <p>Statistik project, file listing, dan informasi deployment.</p>
+                </div>
+                <div class="doc-card">
+                    <h4><i class="fas fa-check-list"></i> To-Do List Docs</h4>
+                    <p>Dokumentasi khusus untuk To-Do List dengan penjelasan fitur detail.</p>
+                </div>
+                <div class="doc-card">
+                    <h4><i class="fas fa-wallet"></i> Expense Tracker Docs</h4>
+                    <p>Panduan lengkap untuk Expense Tracker dan cara menggunakannya.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><i class="fas fa-code"></i> Built with ❤️ using modern web technologies</p>
+            <p style="font-size: 0.9rem; margin-top: 15px;">© 2026 Web Applications Collection | RPL Project</p>
+        </footer>
+    </div>
+</body>
+</html>

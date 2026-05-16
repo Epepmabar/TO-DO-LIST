@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Modern - Kelola Tugas Harian Anda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-title">
+                    <i class="fas fa-check-circle"></i>
+                    <h1>My Tasks</h1>
+                </div>
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Sidebar - Add Task Form -->
+            <aside class="sidebar">
+                <div class="add-task-section">
+                    <h2>Tambah Tugas Baru</h2>
+                    
+                    <form class="task-form" id="taskForm">
+                        <!-- Task Input -->
+                        <div class="form-group">
+                            <label for="taskInput">Nama Tugas</label>
+                            <input 
+                                type="text" 
+                                id="taskInput" 
+                                placeholder="Apa yang ingin kamu lakukan hari ini?" 
+                                required
+                            >
+                            <span class="error-message" id="taskError"></span>
+                        </div>
+
+                        <!-- Priority Selection -->
+                        <div class="form-group">
+                            <label for="prioritySelect">Prioritas</label>
+                            <select id="prioritySelect">
+                                <option value="low">Rendah (Low)</option>
+                                <option value="medium" selected>Sedang (Medium)</option>
+                                <option value="high">Tinggi (High)</option>
+                            </select>
+                        </div>
+
+                        <!-- Category Selection -->
+                        <div class="form-group">
+                            <label for="categorySelect">Kategori</label>
+                            <select id="categorySelect">
+                                <option value="work">Pekerjaan</option>
+                                <option value="personal">Personal</option>
+                                <option value="shopping">Belanja</option>
+                                <option value="health">Kesehatan</option>
+                                <option value="education">Pendidikan</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- Deadline Input -->
+                        <div class="form-group">
+                            <label for="deadlineInput">Deadline</label>
+                            <input type="date" id="deadlineInput">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-add-task">
+                            <i class="fas fa-plus"></i> Tambah Tugas
+                        </button>
+                    </form>
+
+                    <!-- Statistics Section -->
+                    <div class="statistics-card">
+                        <h3>Statistik Hari Ini</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">Total</span>
+                                <span class="stat-value" id="totalTasks">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Selesai</span>
+                                <span class="stat-value completed" id="completedTasks">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Tertunda</span>
+                                <span class="stat-value pending" id="pendingTasks">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress-section">
+                            <div class="progress-label">
+                                <span>Progres Hari Ini</span>
+                                <span id="progressPercentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Main - Task List -->
+            <section class="tasks-section">
+                <!-- Filter and Search Bar -->
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Cari tugas..."
+                        >
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-list"></i> Semua
+                        </button>
+                        <button class="filter-btn" data-filter="completed">
+                            <i class="fas fa-check"></i> Selesai
+                        </button>
+                        <button class="filter-btn" data-filter="pending">
+                            <i class="fas fa-clock"></i> Tertunda
+                        </button>
+                    </div>
+
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="date">Tanggal</option>
+                            <option value="priority">Prioritas</option>
+                            <option value="name">Nama (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Task List Container -->
+                <div class="tasks-container">
+                    <div id="tasksList" class="tasks-list" data-active-filter="all">
+                        <!-- Tasks akan di-render oleh JavaScript -->
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>Tidak ada tugas. Tambahkan tugas baru untuk memulai!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="category-filter">
+                    <button class="category-pill active" data-category="all">
+                        Semua Kategori
+                    </button>
+                    <button class="category-pill" data-category="work">
+                        <i class="fas fa-briefcase"></i> Pekerjaan
+                    </button>
+                    <button class="category-pill" data-category="personal">
+                        <i class="fas fa-user"></i> Personal
+                    </button>
+                    <button class="category-pill" data-category="shopping">
+                        <i class="fas fa-shopping-bag"></i> Belanja
+                    </button>
+                    <button class="category-pill" data-category="health">
+                        <i class="fas fa-heart"></i> Kesehatan
+                    </button>
+                    <button class="category-pill" data-category="education">
+                        <i class="fas fa-graduation-cap"></i> Pendidikan
+                    </button>
+                    <button class="category-pill" data-category="other">
+                        <i class="fas fa-tag"></i> Lainnya
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Task Modal -->
+        <div class="modal" id="editModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Edit Tugas</h2>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form class="modal-body" id="editForm">
+                    <div class="form-group">
+                        <label for="editTaskInput">Nama Tugas</label>
+                        <input type="text" id="editTaskInput" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPriority">Prioritas</label>
+                        <select id="editPriority">
+                            <option value="low">Rendah (Low)</option>
+                            <option value="medium">Sedang (Medium)</option>
+                            <option value="high">Tinggi (High)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Kategori</label>
+                        <select id="editCategory">
+                            <option value="work">Pekerjaan</option>
+                            <option value="personal">Personal</option>
+                            <option value="shopping">Belanja</option>
+                            <option value="health">Kesehatan</option>
+                            <option value="education">Pendidikan</option>
+                            <option value="other">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDeadline">Deadline</label>
+                        <input type="date" id="editDeadline">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="modalCancel">
+                            Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
